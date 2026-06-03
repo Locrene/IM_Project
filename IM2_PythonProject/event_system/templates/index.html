@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Management Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+/* Navbar */
+
+.navbar{
+    background:#800000; /* MAROON */
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+
+/* Center Nav */
+
+.center-nav{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:25px;
+}
+
+.center-nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.center-nav a:hover{
+    color:#FFD700;
+}
+
+/* Logo */
+
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+    line-height:1.2;
+}
+
+/* Nav Links */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#FFD700; /* GOLD */
+}
+
+/* Buttons */
+
+.btn{
+    padding:8px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.login{
+    color:white;
+}
+
+.signup{
+    background:#FFD700; /* GOLD BUTTON */
+    color:#800000; /* MAROON TEXT */
+}
+
+.signup:hover{
+    background:white;
+    color:#800000;
+}
+
+/* Content */
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">
+        Event Management System<br>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-links">
+        <a href="/login" class="btn signup">Log In</a>
+        <a href="/signup" class="btn signup">Sign Up</a>
+    </div>
+
+    <!--Center Navigation -->
+    <div class="center-nav">
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#"></a>
+        <a href="#">About Us</a>
+    </div>
+
+</div>
+
+
+</body>
+</html>

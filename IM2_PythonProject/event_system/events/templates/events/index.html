@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events Page</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+
+    <div class="center-nav">
+        <a href="/home">Home</a>
+        <a href="/events/">Events</a>
+        <a href="/venue/">Venue</a>
+        <a href="{% url 'add_event' %}">Add Event</a>
+        <a href="{% url 'add_venue' %}">Add Venue</a>
+    </div>
+
+    <div class="nav-links">
+        <a href="/logout/" class="btn sign-out">Logout</a>
+    </div>
+</div>
+
+<h3 style="padding:20px 40px;">Events</h3>
+
+<div class="container">
+
+    <!-- EVENT CARDS -->
+    <div class="card-container">
+
+        {% for event in events %}
+        <div class="card">
+            <div class="card-body">
+
+                <div class="card-title">{{ event.eventName }}</div>
+                <div class="card-desc">{{ event.description }}</div>
+
+                <p><strong>Date:</strong> {{ event.eventDate }}</p>
+                <p><strong>Time:</strong> {{ event.startTime }} - {{ event.endTime }}</p>
+                <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+
+                <a href="{% url 'edit_event' event.id %}" class="edit-btn">Edit</a>
+
+                <a href="{% url 'delete_event' event.id %}"
+                   class="delete-btn"
+                   onclick="return confirm('Are you sure you want to delete this event?')">
+                   Delete
+                </a>
+
+            </div>
+        </div>
+        {% empty %}
+        <p style="padding:20px;">No events available.</p>
+        {% endfor %}
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions-events">
+        <h3>Quick Actions</h3>
+
+        <a href="/events/" class="action-btn-events browseEvent">Browse Events</a>
+        <a href="{% url 'add_event' %}" class="action-btn-events add-event">Add Event</a>
+    </div>
+
+</div>
+
+</body>
+</html>

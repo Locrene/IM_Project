@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Participants</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid white;
+    font-weight:bold;
+    margin-left:10px;
+}
+.nav-links a:hover{
+    background:white;
+    color:#800000;
+}
+.page{
+    max-width:900px;
+    margin:50px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    padding:40px;
+}
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+.page-header h2{
+    color:#800000;
+    font-size:26px;
+    margin:0;
+}
+.btn-add{
+    background:#800000;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+.btn-add:hover{
+    background:#FFD700;
+    color:#800000;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th{
+    background:#800000;
+    color:white;
+    padding:12px;
+    text-align:left;
+    font-size:14px;
+}
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#333;
+}
+tr:hover td{
+    background:#fdf5f5;
+}
+.btn-delete{
+    background:#c0392b;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+}
+.btn-delete:hover{ background:#800000; }
+.empty{
+    text-align:center;
+    color:#888;
+    padding:40px;
+    font-size:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">← Back to Home</a>
+    </div>
+</div>
+
+<div class="page">
+    <div class="page-header">
+        <h2>Participants</h2>
+        <a href="{% url 'addParticipant' %}" class="btn-add">+ Add Participant</a>
+    </div>
+
+    {% if participants %}
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Year Level</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in participants %}
+            <tr>
+                <td>{{ p.studentID }}</td>
+                <td>{{ p.user.name }}</td>
+                <td>Year {{ p.yearLevel }}</td>
+                <td>{{ p.course }}</td>
+                <td>
+                    <form method="post" action="{% url 'deleteParticipant' p.pk %}">
+                        {% csrf_token %}
+                        <button class="btn-delete" type="submit" onclick="return confirm('Delete this participant?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No participants yet. Click "Add Participant" to get started.</div>
+    {% endif %}
+</div>
+
+</body>
+</html>

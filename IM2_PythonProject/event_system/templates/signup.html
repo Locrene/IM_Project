@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up - Event Management System</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e5e5e5;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+
+/* LOGO */
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* CENTER NAV */
+.center-nav{
+    display:flex;
+    gap:25px;
+}
+
+.center-nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.center-nav a:hover{
+    color:#FFD700;
+}
+
+/* RIGHT NAV */
+.nav-links{
+    display:flex;
+    gap:10px;
+}
+
+/* BUTTON */
+.btn{
+    padding:8px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.login{
+    color:white;
+    border:1px solid white;
+}
+
+.login:hover{
+    background:white;
+    color:#800000;
+}
+
+.sign-up{
+    background:#FFD700;
+    color:#800000;
+}
+
+/* MAIN CONTAINER */
+.container{
+    display:flex;
+    width:900px;
+    height:550px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    margin:60px auto;
+}
+
+/* LEFT SIDE */
+.left{
+    width:50%;
+    background:#800000;
+    color:white;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    font-size:32px;
+}
+
+.left p{
+    font-size:15px;
+}
+
+/* RIGHT SIDE */
+.right{
+    width:50%;
+    background:white;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h2{
+    color:#800000;
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+button{
+    background:#800000;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#FFD700;
+    color:#800000;
+}
+
+/* LINK */
+.back{
+    margin-top:15px;
+    text-decoration:none;
+    color:#800000;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">Event Management System</div>
+
+    <div class="center-nav">
+        <a href="/home">Home</a>
+        <a href="#">Events</a>
+        <a href="#">Registrations</a>
+        <a href="#">Payments</a>
+    </div>
+
+    <div class="nav-links">
+        <a href="/login" class="btn login">Log In</a>
+        <a href="/signup" class="btn sign-up">Sign Up</a>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left">
+        <h1>Create Account</h1>
+        <p>Join the Event Management System to manage and attend events easily.</p>
+        <p>Secure, simple, and efficient platform for users.</p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+        <h2>Sign Up</h2>
+
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password1" placeholder="Password" required>
+
+            <input type="password" name="password2" placeholder="Confirm Password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <a class="back" href="/login">Already have an account? Log in</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

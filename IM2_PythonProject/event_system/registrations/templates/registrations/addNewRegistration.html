@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add New Registration</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid white;
+    font-weight:bold;
+}
+.nav-links a:hover{
+    background:white;
+    color:#800000;
+}
+.page{
+    max-width:700px;
+    margin:50px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    padding:40px;
+}
+.page-header{
+    margin-bottom:30px;
+}
+.page-header h2{
+    color:#800000;
+    font-size:26px;
+    margin:0 0 5px 0;
+}
+.page-header p{
+    color:#888;
+    font-size:14px;
+    margin:0;
+}
+.section-label{
+    color:#800000;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:15px;
+    margin-top:25px;
+}
+label{
+    display:block;
+    font-size:14px;
+    color:#333;
+    margin-bottom:6px;
+    font-weight:500;
+}
+input[type="date"], select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:18px;
+    box-sizing:border-box;
+    background:white;
+}
+input:focus, select:focus{
+    outline:none;
+    border-color:#800000;
+}
+/* Status toggle */
+.status-group{
+    display:flex;
+    border:1px solid #ddd;
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:18px;
+}
+.status-group input[type="radio"]{
+    display:none;
+}
+.status-group label{
+    flex:1;
+    text-align:center;
+    padding:12px;
+    cursor:pointer;
+    font-size:14px;
+    margin:0;
+    border-right:1px solid #ddd;
+    color:#555;
+    font-weight:normal;
+}
+.status-group label:last-of-type{
+    border-right:none;
+}
+.status-group input[type="radio"]:checked + label{
+    background:#800000;
+    color:white;
+    font-weight:bold;
+}
+.btn-save{
+    width:100%;
+    background:#800000;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+.btn-save:hover{
+    background:#FFD700;
+    color:#800000;
+}
+.error-msg{
+    background:#ffe5e5;
+    border:1px solid #f5a0a0;
+    color:#800000;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+.success-msg{
+    background:#e6f9f0;
+    border:1px solid #6fcf97;
+    color:#1a7a45;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">← Back</a>
+    </div>
+</div>
+
+<div class="page">
+    <div class="page-header">
+        <h2>Add New Registration</h2>
+        <p>Register a participant to an event</p>
+    </div>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+    <div class="success-msg">✓ Registration saved successfully!</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p class="section-label">Registration Details</p>
+
+        <label for="registrationDate">Registration Date</label>
+        <input type="date" id="registrationDate" name="registrationDate" required>
+
+        <label>Status</label>
+        <div class="status-group">
+            <input type="radio" id="pending" name="status" value="Pending" checked>
+            <label for="pending">Pending</label>
+            <input type="radio" id="confirmed" name="status" value="Confirmed">
+            <label for="confirmed">Confirmed</label>
+            <input type="radio" id="cancelled" name="status" value="Cancelled">
+            <label for="cancelled">Cancelled</label>
+        </div>
+
+        <p class="section-label">Assignment</p>
+
+        <label for="participant">Participant</label>
+        <select id="participant" name="participant" required>
+            <option value="">----------</option>
+            {% for p in participants %}
+            <option value="{{ p.pk }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="event">Event</label>
+        <select id="event" name="event" required>
+            <option value="">----------</option>
+            {% for e in events %}
+            <option value="{{ e.pk }}">{{ e }}</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn-save" type="submit">✔ Save Registration</button>
+    </form>
+</div>
+
+</body>
+</html>

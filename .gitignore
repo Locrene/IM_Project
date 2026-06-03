@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# SQLite database
+*.sqlite3
+
+# Claude memory
+.claude/
+
+# PyCharm
+.idea/
+
+# Environment
+.env

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Venue</title>
+    <!--<link rel="stylesheet" href="{% static 'events/style.css' %}">-->
+    <link rel="stylesheet" href="{% static 'events/style.css' %}?v=2">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+
+    <div class="center-nav">
+        <a href="/home">Home</a>
+        <a href="/events/">Events</a>
+        <a href="/venue/">Venue</a>
+        <a href="{% url 'add_event' %}">Add Event</a>
+    </div>
+
+    <div class="nav-links">
+        <a href="/logout/" class="btn signup">Logout</a>
+    </div>
+</div>
+
+<h3 style="padding:20px 40px;">Venues</h3>
+
+<div class="container">
+
+    <div class="card-container">
+
+        {% for venue in venues %}
+        <div class="card">
+            <div class="card-body">
+
+                <div class="card-title">{{ venue.venueName }}</div>
+
+                <p><strong>Capacity:</strong> {{ venue.capacity }}</p>
+
+                <p><strong>Status:</strong>
+                    {% if venue.availabilityStatus %}
+                        Available
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'edit_venue' venue.venueID %}" class="edit-btn">Edit</a>
+
+                <a href="{% url 'delete_venue' venue.venueID %}"
+                   class="delete-btn"
+                   onclick="return confirm('Delete this venue?')">
+                   Delete
+                </a>
+
+            </div>
+        </div>
+        {% empty %}
+        <p>No venues available.</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="quick-actions-venue">
+        <h3>Quick Actions</h3>
+
+        <a href="/venue/" class="action-btn browse">Browse Venues</a>
+        <a href="{% url 'add_venue' %}" class="action-btn add-venue">Add Venue</a>
+    </div>
+
+</div>
+
+</body>
+</html>

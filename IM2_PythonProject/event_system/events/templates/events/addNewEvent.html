@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add / Edit Event</title>
+<link rel="stylesheet" href="{% static 'events/style.css' %}?v=7">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+
+    <div class="center-nav">
+        <a href="/home/">Home</a>
+        <a href="/events/">Events</a>
+        <a href="/venue/">Venue</a>
+    </div>
+
+    <div class="nav-links">
+        <a href="/logout/" class="btn sign-out">Logout</a>
+    </div>
+</div>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-addNewEvent-container">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>{% if form.instance.pk %}Edit Event{% else %}Add Event{% endif %}</h3>
+        <a href="{% url 'events' %}" style="font-size:22px; text-decoration:none;">❌</a>
+    </div>
+
+    <!-- FORM FIELDS -->
+
+    <small>Event Name</small>
+    <input type="text" name="eventName" value="{{ form.eventName.value|default:'' }}" required>
+
+    <small>Venue</small>
+    {{ form.venue }}
+
+    <small>Event Date</small>
+    <input type="date" name="eventDate" value="{{ form.eventDate.value|date:'Y-m-d' }}" required>
+
+    <small>Start Time</small>
+    <input type="time" name="startTime" value="{{ form.startTime.value|time:'H:i' }}" required>
+
+    <small>End Time</small>
+    <input type="time" name="endTime" value="{{ form.endTime.value|time:'H:i' }}" required>
+
+    <small>Capacity</small>
+    <input type="number" name="capacity" value="{{ form.capacity.value|default:'' }}" required>
+
+    <small>Description</small>
+    <textarea name="description">{{ form.description.value|default:'' }}</textarea>
+
+    <!-- ERROR -->
+    {% if form.errors %}
+        <div style="color:red; margin-top:10px;">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <!-- BUTTONS -->
+    <div style="margin-top:10px;">
+        <button type="submit" class="save-event">
+            {% if form.instance.pk %}Update Event{% else %}Save Event{% endif %}
+        </button>
+
+        <a href="{% url 'events' %}" class="cancel-event">Cancel</a>
+    </div>
+
+</div>
+
+</form>
+
+</body>
+</html>

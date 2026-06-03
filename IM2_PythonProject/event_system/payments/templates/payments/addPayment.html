@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Payment</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid white;
+    font-weight:bold;
+}
+.nav-links a:hover{
+    background:white;
+    color:#800000;
+}
+.page{
+    max-width:700px;
+    margin:50px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    padding:40px;
+}
+.page-header{
+    margin-bottom:30px;
+}
+.page-header h2{
+    color:#800000;
+    font-size:26px;
+    margin:0 0 5px 0;
+}
+.page-header p{
+    color:#888;
+    font-size:14px;
+    margin:0;
+}
+.section-label{
+    color:#800000;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:15px;
+    margin-top:25px;
+}
+label{
+    display:block;
+    font-size:14px;
+    color:#333;
+    margin-bottom:6px;
+    font-weight:500;
+}
+input[type="text"], input[type="number"], select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:18px;
+    box-sizing:border-box;
+    background:white;
+}
+input:focus, select:focus{
+    outline:none;
+    border-color:#800000;
+}
+.btn-save{
+    width:100%;
+    background:#800000;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+.btn-save:hover{
+    background:#FFD700;
+    color:#800000;
+}
+.error-msg{
+    background:#ffe5e5;
+    border:1px solid #f5a0a0;
+    color:#800000;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+.success-msg{
+    background:#e6f9f0;
+    border:1px solid #6fcf97;
+    color:#1a7a45;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">← Back</a>
+    </div>
+</div>
+
+<div class="page">
+    <div class="page-header">
+        <h2>Add Payment</h2>
+        <p>Record a transaction</p>
+    </div>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+    <div class="success-msg">✓ Payment saved successfully!</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p class="section-label">Payment Details</p>
+
+        <label for="registration">Registration</label>
+        <select id="registration" name="registration" required>
+            <option value="">----------</option>
+            {% for r in registrations %}
+            <option value="{{ r.pk }}">{{ r }}</option>
+            {% endfor %}
+        </select>
+        <small style="color:#888;font-size:12px;display:block;margin-top:-12px;margin-bottom:18px;">Select participant and event registration</small>
+
+        <label for="receipt_number">Receipt Number</label>
+        <input type="text" id="receipt_number" name="receipt_number" required>
+
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" name="amount" step="0.01" min="0" required>
+
+        <label for="payment_status">Status</label>
+        <select id="payment_status" name="payment_status">
+            <option value="PENDING">Pending</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="FAILED">Failed</option>
+        </select>
+
+        <button class="btn-save" type="submit">✔ Save Payment</button>
+    </form>
+</div>
+
+</body>
+</html>

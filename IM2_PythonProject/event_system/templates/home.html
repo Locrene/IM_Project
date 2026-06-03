@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+/* Navbar */
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+    position:relative;
+}
+
+/* Center Nav */
+.center-nav{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:25px;
+}
+
+.center-nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.center-nav a:hover{
+    color:#FFD700;
+}
+
+/* Logo */
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+
+/* Right Nav */
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-links span{
+    color:white;
+    font-size:14px;
+}
+
+/* Button */
+.btn{
+    padding:8px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.logout{
+    background:#FFD700;
+    color:#800000;
+}
+
+.logout:hover{
+    background:white;
+}
+
+/* MAIN CONTENT */
+.main{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.main h1{
+    color:#800000;
+    font-size:36px;
+}
+
+.main p{
+    color:#555;
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    width:200px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    color:#800000;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+    margin-top:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">Event Management System</div>
+
+    <!-- Center Navigation -->
+    <div class="center-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'events' %}">Events</a>
+        <a href="/venue/">Venue</a>
+        <a href="{% url 'participants_list' %}">Participants</a>
+        <a href="{% url 'registrations_list' %}">Registrations</a>
+        <a href="{% url 'payments_list' %}">Payments</a>
+        <a href="{% url 'edit_profile' %}">Edit Profile</a>
+    </div>
+
+    <!-- Right Side -->
+    <div class="nav-links">
+        <span>Welcome, {{ request.user.username }}</span>
+        <a href="{% url 'logout' %}" class="btn logout">Logout</a>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <h1>Welcome to Event Management System</h1>
+    <p>Manage events, venues, and activities easily.</p>
+
+    <div class="dashboard">
+
+        <a class="card" href="{% url 'events' %}">
+            <h3>Events</h3>
+            <p>View and manage events</p>
+        </a>
+
+        <a class="card" href="/venue/">
+            <h3>Venues</h3>
+            <p>Manage venues</p>
+        </a>
+
+        <a class="card" href="{% url 'participants_list' %}">
+            <h3>Participants</h3>
+            <p>Manage participants</p>
+        </a>
+
+        <a class="card" href="{% url 'registrations_list' %}">
+            <h3>Registrations</h3>
+            <p>Manage registrations</p>
+        </a>
+
+        <a class="card" href="{% url 'payments_list' %}">
+            <h3>Payments</h3>
+            <p>View and record payments</p>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

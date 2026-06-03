@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Participant</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+.navbar{
+    background:#800000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+.logo{
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid white;
+    font-weight:bold;
+}
+.nav-links a:hover{
+    background:white;
+    color:#800000;
+}
+.page{
+    max-width:700px;
+    margin:50px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    padding:40px;
+}
+.page-header{
+    margin-bottom:30px;
+}
+.page-header h2{
+    color:#800000;
+    font-size:26px;
+    margin:0 0 5px 0;
+}
+.page-header p{
+    color:#888;
+    font-size:14px;
+    margin:0;
+}
+.section-label{
+    color:#800000;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:15px;
+    margin-top:25px;
+}
+label{
+    display:block;
+    font-size:14px;
+    color:#333;
+    margin-bottom:6px;
+    font-weight:500;
+}
+input[type="text"], input[type="number"], select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:18px;
+    box-sizing:border-box;
+    background:white;
+}
+input:focus, select:focus{
+    outline:none;
+    border-color:#800000;
+}
+.btn-save{
+    width:100%;
+    background:#800000;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+.btn-save:hover{
+    background:#FFD700;
+    color:#800000;
+}
+.error-msg{
+    background:#ffe5e5;
+    border:1px solid #f5a0a0;
+    color:#800000;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+.success-msg{
+    background:#e6f9f0;
+    border:1px solid #6fcf97;
+    color:#1a7a45;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Event Management System</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">← Back</a>
+    </div>
+</div>
+
+<div class="page">
+    <div class="page-header">
+        <h2>Add Participant</h2>
+        <p>Register a new participant into the system</p>
+    </div>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+    <div class="success-msg">✓ Participant saved successfully!</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p class="section-label">User Information</p>
+
+        <label for="user">User</label>
+        <select id="user" name="user" required>
+            <option value="">----------</option>
+            {% for u in users %}
+            <option value="{{ u.pk }}">{{ u }}</option>
+            {% endfor %}
+        </select>
+
+        <p class="section-label">Participant Details</p>
+
+        <label for="studentID">Student ID</label>
+        <input type="text" id="studentID" name="studentID" required>
+
+        <label for="yearLevel">Year Level</label>
+        <input type="number" id="yearLevel" name="yearLevel" min="1" max="5" required>
+
+        <label for="course">Course</label>
+        <input type="text" id="course" name="course" required>
+
+        <button class="btn-save" type="submit">✔ Save Participant</button>
+    </form>
+</div>
+
+</body>
+</html>
